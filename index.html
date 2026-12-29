@@ -134,7 +134,7 @@ section{padding-block:96px 0;position:relative;z-index:1}
 .proj.big>*{min-width:0}
 .ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .badge{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid}
-.badge.ai{color:var(--a);border-color:rgba(62,224,196,.35)} .badge.ml{color:var(--c);border-color:rgba(106,168,255,.35)} .badge.cv{color:#c49bff;border-color:rgba(196,155,255,.35)} .badge.ba{color:var(--b);border-color:rgba(255,181,71,.35)}
+.badge.de{color:#3ddc84;border-color:rgba(61,220,132,.35)} .badge.ai{color:var(--a);border-color:rgba(62,224,196,.35)} .badge.ml{color:var(--c);border-color:rgba(106,168,255,.35)} .badge.cv{color:#c49bff;border-color:rgba(196,155,255,.35)} .badge.ba{color:var(--b);border-color:rgba(255,181,71,.35)}
 .proj .when{font:600 12.5px var(--mono);color:var(--dim)}
 .proj h3{font-size:27px;font-weight:750;line-height:1.1}
 .proj p{color:var(--mut);margin:0}
@@ -159,6 +159,17 @@ section{padding-block:96px 0;position:relative;z-index:1}
 .flowchart{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:600 12.5px var(--mono)}
 .flowchart span{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
 .flowchart b{color:var(--b)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpis div{background:#060a10;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpis b{display:block;font:800 24px var(--body);color:var(--fg);line-height:1.1}
+.kpis span{font:600 11.5px var(--mono);color:var(--dim)}
+.kpis .warn b{color:var(--b)}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.plinks a{font:600 13px var(--mono);padding:7px 12px;border-radius:10px;border:1px solid var(--line);color:var(--fg);text-decoration:none;transition:border-color .2s,color .2s}
+.plinks a:hover{border-color:var(--a);color:var(--a)}
+.plinks a.live{border-color:rgba(61,220,132,.45);color:#3ddc84}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:7px;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:lp 2s infinite}
+@keyframes lp{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 
 /* skills */
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -297,8 +308,96 @@ footer{text-align:center;color:var(--dim);font:12.5px var(--mono);padding-bottom
   </section>
 
   <section id="projects">
-    <div class="sh rv"><div><div class="eyebrow">Projects</div><h2>Things I've built</h2></div><p>From LLM agents to forecasting models and computer vision. Hover a card to explore.</p></div>
+    <div class="sh rv"><div><div class="eyebrow">Projects</div><h2>Things I've built</h2></div><p>From live data platforms and LLM agents to forecasting models and computer vision. Hover a card to explore.</p></div>
     <div class="pgrid">
+      <article class="card proj big rv tilt">
+        <div>
+          <div class="ptop"><span class="badge de">Data Engineering · ML · GenAI</span><span class="when">Dec 2026 · running live</span></div>
+          <h3 style="margin-top:12px">CareFlow: Live Hospital Readmission-Prevention Platform</h3>
+          <p style="margin-top:10px">About 1 in 10 patients return to hospital within 30 days, and a care team can make about 20 follow-up calls a week. CareFlow decides who those calls should go to.</p>
+          <ul style="margin-top:12px">
+            <li>Azure Function streams FHIR, HL7 v2, lab and claims feeds every 5 minutes into a Databricks Bronze → Silver → Gold lakehouse that catches <span class="hl">99.4%</span> of injected data problems.</li>
+            <li>Master Patient Index links each patient across 4 systems; de-identified Gold layer with k-anonymity and Unity Catalog row filters and masks.</li>
+            <li>Calibrated XGBoost (AUC <span class="hl">0.85</span>) with SHAP reasons: calling the top 20 patients a week reaches <span class="hl">82%</span> of readmissions, about 2× random.</li>
+            <li>RAG assistant on Llama 3.3 drafts each call script from trusted care guides; guardrails blocked <span class="hl">100%</span> of unsafe test drafts. Served in a Databricks App.</li>
+            <li>Runs on its own: scheduled job every 4 hours, health-check alerts and CI. Synthetic data.</li>
+          </ul>
+          <div class="tags"><span class="tag">Azure Functions</span><span class="tag">ADLS Gen2</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">Unity Catalog</span><span class="tag">XGBoost</span><span class="tag">MLflow</span><span class="tag">RAG</span><span class="tag">Streamlit</span></div>
+          <div class="plinks">
+            <a class="live" href="https://zeelpatel2708.github.io/careflow-readmission-lakehouse/" target="_blank" rel="noopener"><span class="livedot"></span>Live demo</a>
+            <a href="https://zeelpatel2708.github.io/careflow-readmission-lakehouse/#demo" target="_blank" rel="noopener">▶ Video</a>
+            <a href="https://github.com/zeelpatel2708/careflow-readmission-lakehouse" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </div>
+        <div class="viz" style="display:grid;align-content:center" aria-label="Animated diagram of the CareFlow pipeline">
+          <svg viewBox="0 0 520 330" role="img">
+            <title>Hospital feeds flow through Azure into a Databricks lakehouse, then to a risk model, a weekly call list and AI call scripts</title>
+            <defs>
+              <linearGradient id="cfg" x1="0" x2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset="1" stop-color="#3ee0c4"/></linearGradient>
+              <marker id="cfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6b80"/></marker>
+            </defs>
+            <g>
+              <rect x="14" y="20" width="108" height="34" rx="8" fill="#0f1823" stroke="#1e2c3c"/><text x="68" y="41" text-anchor="middle">EHR · FHIR</text>
+              <rect x="14" y="62" width="108" height="34" rx="8" fill="#0f1823" stroke="#1e2c3c"/><text x="68" y="83" text-anchor="middle">ADT · HL7 v2</text>
+              <rect x="14" y="104" width="108" height="34" rx="8" fill="#0f1823" stroke="#1e2c3c"/><text x="68" y="125" text-anchor="middle">Labs A + B</text>
+              <rect x="14" y="146" width="108" height="34" rx="8" fill="#0f1823" stroke="#1e2c3c"/><text x="68" y="167" text-anchor="middle">Claims</text>
+            </g>
+            <path d="M122 37 C150 37 150 100 172 100 M122 79 C150 79 150 100 172 100 M122 121 C150 121 150 100 172 100 M122 163 C150 163 150 100 172 100" stroke="#5a6b80" stroke-width="1.5" fill="none" class="flow"/>
+            <rect x="172" y="76" width="112" height="48" rx="10" fill="#0d1622" stroke="#6aa8ff"/>
+            <text x="228" y="96" text-anchor="middle">Azure Function</text><text x="228" y="112" text-anchor="middle" class="cap">every 5 min · ADLS</text>
+            <circle cx="276" cy="84" r="4" fill="#3ddc84"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+            <path id="cfmain" d="M284 100 H500" stroke="url(#cfg)" stroke-width="3" fill="none"/>
+            <path d="M284 100 H500" stroke="#3ddc84" stroke-width="3" fill="none" class="flow" opacity=".6"/>
+            <g font-weight="600">
+              <g><circle cx="330" cy="100" r="14" fill="#070b12" stroke="#c49bff" stroke-width="3"><animate attributeName="r" values="14;17;14" dur="3s" begin="0s" repeatCount="indefinite"/></circle><text x="330" y="136" text-anchor="middle">Bronze</text></g>
+              <g><circle cx="400" cy="100" r="14" fill="#070b12" stroke="#c5d1de" stroke-width="3"><animate attributeName="r" values="14;17;14" dur="3s" begin=".7s" repeatCount="indefinite"/></circle><text x="400" y="136" text-anchor="middle">Silver</text><text x="400" y="150" text-anchor="middle" class="cap">99.4%</text></g>
+              <g><circle cx="470" cy="100" r="14" fill="#070b12" stroke="#ffb547" stroke-width="3"><animate attributeName="r" values="14;17;14" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle><text x="470" y="136" text-anchor="middle">Gold</text><text x="470" y="150" text-anchor="middle" class="cap">no names</text></g>
+            </g>
+            <circle r="5" fill="#ffb547"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#cfmain"/></animateMotion></circle>
+            <path id="cfdown" d="M470 165 C470 200 420 205 380 222" stroke="#5a6b80" stroke-width="1.5" fill="none" class="flow" marker-end="url(#cfa)"/>
+            <rect x="244" y="206" width="134" height="46" rx="10" fill="#0f1823" stroke="#1e2c3c"/>
+            <text x="311" y="225" text-anchor="middle">XGBoost risk</text><text x="311" y="241" text-anchor="middle" class="cap">AUC 0.85 · SHAP</text>
+            <path d="M244 229 H206" stroke="#5a6b80" stroke-width="1.5" fill="none" class="flow" marker-end="url(#cfa)"/>
+            <rect x="60" y="206" width="146" height="46" rx="10" fill="#0d1a16" stroke="#3ddc84"/>
+            <text x="133" y="225" text-anchor="middle">Weekly call list</text><text x="133" y="241" text-anchor="middle" class="cap">top 20 → 82% reached</text>
+            <path d="M133 252 V272" stroke="#5a6b80" stroke-width="1.5" fill="none" class="flow" marker-end="url(#cfa)"/>
+            <rect x="40" y="274" width="186" height="42" rx="10" fill="#0f1823" stroke="#3ee0c4"/>
+            <text x="133" y="292" text-anchor="middle">AI call script (RAG)</text><text x="133" y="307" text-anchor="middle" class="cap">Llama 3.3 · guardrails</text>
+            <rect x="268" y="274" width="226" height="42" rx="10" fill="none" stroke="#1e2c3c" stroke-dasharray="4 5"/>
+            <text x="381" y="292" text-anchor="middle" class="cap">scheduled every 4 h · alerts · CI</text>
+            <text x="381" y="307" text-anchor="middle" class="cap">synthetic patients, fictional hospitals</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card proj big rv tilt">
+        <div>
+          <div class="ptop"><span class="badge ba">BI · Analytics Engineering</span><span class="when">Dec 2026</span></div>
+          <h3 style="margin-top:12px">Field Service Performance &amp; Executive KPI Analytics</h3>
+          <p style="margin-top:10px">One pipeline, one star schema and one set of KPI definitions, run on two editions: a simulated company with known answers, and <span class="hl">1.38M</span> real City of Calgary 311 service requests.</p>
+          <ul style="margin-top:12px">
+            <li>Python and SQL reconcile 5 disconnected systems (CRM, HR, field service, billing, surveys): duplicates removed, bad rows quarantined with reason codes, none dropped silently.</li>
+            <li>Star schema with role-playing dates and a backlog snapshot; Power BI semantic model with <span class="hl">80+</span> DAX measures and row-level security.</li>
+            <li>Root cause: one region's SLA fell from <span class="hl">93%</span> to <span class="hl">81%</span> while revenue grew; repeat visits cost about <span class="hl">$620K</span> a year.</li>
+            <li>Real data showed what the simulation missed: seasonality 1.29× (vs 1.07×) and a long tail (P90 29 days vs 4).</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">pytest</span></div>
+          <div class="plinks">
+            <a href="https://github.com/zeelpatel2708/enterprise-service-analytics" target="_blank" rel="noopener">Code &amp; dashboards →</a>
+          </div>
+        </div>
+        <div style="display:grid;gap:14px;align-content:center">
+          <div class="note">5 source systems → one trusted model</div>
+          <div class="flowchart"><span>CRM · HR · FSM · Billing · CSAT</span><b>→</b><span>Python clean</span><b>→</b><span>SQL star schema</span><b>→</b><span>Power BI · DAX · RLS</span></div>
+          <div class="kpis">
+            <div class="warn"><b>93% → 81%</b><span>Ottawa SLA, found by root cause</span></div>
+            <div class="warn"><b>$620K</b><span>yearly cost of repeat visits</span></div>
+            <div><b>1.38M</b><span>real Calgary 311 requests</span></div>
+            <div><b>33</b><span>automated data checks</span></div>
+          </div>
+        </div>
+      </article>
+
       <article class="card proj big rv tilt">
         <div>
           <div class="ptop"><span class="badge ai">AI · Agents</span><span class="when">Jan 2026 – Mar 2026</span></div>
